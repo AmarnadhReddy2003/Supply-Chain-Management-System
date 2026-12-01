@@ -223,8 +223,8 @@ Supply-Chain-Management-System/
 ├── supply_chain_erd_v3.md
 │
 └── documentation/
-    ├── Project_Report.docx
-    └── Supply_Chain_Presentation.pptx
+    ├── Supply_Chain_Management_System PPT.pptx
+    └── Supply_Chain_Management_System_Project_Report.pdf
 ```
 
 ## 9. Future enhancements
