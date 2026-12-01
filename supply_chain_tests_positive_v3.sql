@@ -5,12 +5,17 @@
    ================================================================ */
 USE supply_chain_db;
 
--- P1. Confirm the expected master and transaction table counts.
+-- P1. Confirm the expected database object counts.
+-- Expected: 14 tables, 4 views, 23 triggers, and 8 stored procedures.
 SELECT
     (SELECT COUNT(*) FROM information_schema.tables
      WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE') AS table_count,
     (SELECT COUNT(*) FROM information_schema.views
-     WHERE table_schema = DATABASE()) AS view_count;
+     WHERE table_schema = DATABASE()) AS view_count,
+    (SELECT COUNT(*) FROM information_schema.triggers
+     WHERE trigger_schema = DATABASE()) AS trigger_count,
+    (SELECT COUNT(*) FROM information_schema.routines
+     WHERE routine_schema = DATABASE() AND routine_type = 'PROCEDURE') AS procedure_count;
 
 -- P2. Stock must never be negative.
 SELECT COUNT(*) AS negative_inventory_rows

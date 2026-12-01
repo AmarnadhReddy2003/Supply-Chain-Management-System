@@ -1,13 +1,18 @@
 /* =====================================================================
    SUPPLY CHAIN MANAGEMENT SYSTEM v3 - NEGATIVE TEST CASES
+
    IMPORTANT:
    - Each case below is expected to raise a SQL error.
    - Run ONE CASE AT A TIME. Do not execute this whole file as a batch:
      many SQL clients stop at the first expected error.
-   - Reset the database with supply_chain_mysql_v3.sql before each case
-     if you want a pristine, repeatable starting state.
+   - The main setup script does NOT reset or drop an existing database.
+   - For a pristine baseline, first ensure that you do not need the current
+     project data. Then manually drop the existing supply_chain_db database
+     and run supply_chain_mysql_v3.sql once to recreate the baseline.
    - Run the setup statements inside a case immediately before its
      failing statement, in the same MySQL session.
+   - N11: after the expected duplicate-key error, manually execute
+     SET @allow_shipment_insert = NULL; in the SAME MySQL session.
    ===================================================================== */
 USE supply_chain_db;
 
@@ -56,7 +61,8 @@ VALUES (4, 1, CURRENT_DATE);
 
 /* N11. Verify the UNIQUE(order_id) rule rejects a second shipment.
 -- The test-only session variable permits the first insert so the second
--- insert reaches the UNIQUE constraint. Run this case after a database reset.
+-- insert reaches the UNIQUE constraint. Run this case after restoring
+-- the seeded baseline. Execute the statements sequentially in one session.
 INSERT INTO orders (customer_id) VALUES (1);
 SET @shipment_test_order = LAST_INSERT_ID();
 SET @allow_shipment_insert = 1;
@@ -65,7 +71,8 @@ VALUES (@shipment_test_order, 1, CURRENT_DATE);
 -- This second insert for the same order must fail with a duplicate-key error.
 INSERT INTO shipments (order_id, carrier_id, shipped_date)
 VALUES (@shipment_test_order, 2, CURRENT_DATE);
-SET @allow_shipment_insert = NULL;
+-- After the expected error, run this manually in the same session:
+-- SET @allow_shipment_insert = NULL;
 */
 
 /* N12. Change a delivered shipment.

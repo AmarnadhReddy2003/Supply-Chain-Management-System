@@ -1,11 +1,10 @@
 /* =====================================================================
-   SUPPLY CHAIN MANAGEMENT SYSTEM  v3  -  MySQL 8.0.16+
-   Run:  mysql -u root -p < supply_chain_mysql_v2.sql
+   SUPPLY CHAIN MANAGEMENT SYSTEM  v3  -  MySQL 8.0.19+
+   Run:  mysql -u root -p < supply_chain_mysql_v3.sql
 
-   WARNING: this is a DEVELOPMENT RESET CODE. It DROPS the entire
-   supply_chain_db database before recreating it. Back up anything important.
-   Comment out DROP DATABASE after the first successful setup if you need
-   to preserve your data.
+   NOTE: This script creates and uses the supply_chain_db database.
+   It does not automatically drop or delete an existing database.
+   Run it on a fresh database for the initial setup.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
